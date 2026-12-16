@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សិរីមង្គលអាពាហ៍ពិពាហ៍ - ឈឹង កក្កដា & សេង ជាលីញ</title>
+  
+  <!-- Google Fonts for Khmer & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Moul&family=Moulpali&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --royal-blue: #0d2b6b;
+      --deep-blue: #071942;
+      --gold: #e6c27a;
+      --gold-light: #f7e3b5;
+      --gold-dark: #b38728;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #050f29;
+      color: var(--white);
+      font-family: 'Battambang', sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Mobile-First App Container */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: radial-gradient(circle at top, #143d91 0%, var(--royal-blue) 45%, var(--deep-blue) 100%);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    /* Decorative Gold Border Frame */
+    .gold-frame {
+      position: fixed;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 460px;
+      border: 1.5px solid rgba(230, 194, 122, 0.55);
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .gold-frame::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 0.5px solid rgba(230, 194, 122, 0.3);
+    }
+
+    /* Typography */
+    .font-moul {
+      font-family: 'Moul', serif;
+      font-weight: 400;
+    }
+
+    .font-moulpali {
+      font-family: 'Moulpali', serif;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-en {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f7e3b5 0%, #e6c27a 50%, #c59b38 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Cover Screen */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: radial-gradient(circle at center, #1644a3 0%, var(--royal-blue) 55%, var(--deep-blue) 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px 24px;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .monogram-circle {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: relative;
+      box-shadow: 0 0 25px rgba(230, 194, 122, 0.25), inset 0 0 20px rgba(230, 194, 122, 0.15);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+
+    .monogram-circle::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(230, 194, 122, 0.6);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(230, 194, 122, 0.2); }
+      50% { box-shadow: 0 0 35px rgba(230, 194, 122, 0.45); }
+    }
+
+    .open-btn {
+      margin-top: 28px;
+      padding: 13px 34px;
+      background: linear-gradient(135deg, #e6c27a, #c59b38);
+      color: #071942;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Battambang', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(230, 194, 122, 0.4);
+    }
+
+    /* Main Content Sections */
+    .content-wrapper {
+      padding: 40px 22px 100px;
+      text-align: center;
+    }
+
+    .section {
+      margin-bottom: 46px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--gold);
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      height: 1px;
+      width: 65px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .short-gold-line {
+      width: 36px;
+      height: 1.5px;
+      background: var(--gold);
+      margin: 10px auto 18px;
+    }
+
+    /* Parents Grid */
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    .parent-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(230, 194, 122, 0.25);
+      border-radius: 12px;
+      padding: 12px 8px;
+    }
+
+    /* Couple Names */
+    .couple-names {
+      margin: 22px 0;
+    }
+
+    .couple-names h2 {
+      font-size: 24px;
+      line-height: 1.6;
+    }
+
+    .ampersand {
+      font-size: 32px;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    /* Event Date Card */
+    .date-card {
+      background: rgba(7, 25, 66, 0.65);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      border-radius: 16px;
+      padding: 22px 16px;
+      margin-top: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Agenda Timeline */
+    .day-header {
+      background: linear-gradient(90deg, transparent, rgba(230, 194, 122, 0.2), transparent);
+      border-top: 1px solid rgba(230, 194, 122, 0.4);
+      border-bottom: 1px solid rgba(230, 194, 122, 0.4);
+      padding: 10px;
+      margin: 22px 0 16px;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .timeline {
+      text-align: left;
+      position: relative;
+      padding-left: 22px;
+      border-left: 1.5px solid rgba(230, 194, 122, 0.4);
+      margin-left: 10px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .timeline-item::before {
+      content: '✦';
+      position: absolute;
+      left: -29px;
+      top: 0;
+      color: var(--gold);
+      background: var(--royal-blue);
+      font-size: 14px;
+    }
+
+    .timeline-time {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .timeline-desc {
+      font-size: 14.5px;
+      color: #f1f5f9;
+    }
+
+    /* Gallery Collage (វិចិត្រសាល) - Fixed Proportions */
+    .gallery-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    /* Row 1: 1 Tall Left + 3 Equal Stacked Right */
+    .gallery-row-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 6px;
+      height: 354px;
+    }
+
+    .gallery-right-stack {
+      display: grid;
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      height: 354px;
+    }
+
+    /* Row 2: 3 Equal Columns */
+    .gallery-row-mid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      height: 125px;
+    }
+
+    /* Row 3: 2 Equal Landscape Columns */
+    .gallery-row-bot {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      height: 135px;
+    }
+
+    .gallery-cell {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 3px;
+      border: 1px solid rgba(230, 194, 122, 0.4);
+      background: #071942;
+      cursor: pointer;
+    }
+
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-cell:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Fullscreen Lightbox Modal */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 28, 0.94);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 92%;
+      max-height: 82vh;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .lb-close, .lb-prev, .lb-next {
+      position: fixed;
+      background: rgba(7, 25, 66, 0.85);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* Embedded Map & Location Section */
+    .map-frame-wrapper {
+      margin: 18px auto 20px;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      background: #e5e3df;
+    }
+
+    .map-frame-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 270px;
+      border: 0;
+    }
+
+    .btn-rect-outline {
+      display: inline-block;
+      padding: 11px 36px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      background: rgba(230, 194, 122, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .btn-rect-outline:hover {
+      background: var(--gold);
+      color: var(--deep-blue);
+    }
+
+    .phone-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .phone-pill {
+      background: rgba(7, 25, 66, 0.8);
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13.5px;
+    }
+
+    /* Dress Code Color Palette */
+    .dress-code-colors {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .swatch-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(230, 194, 122, 0.75);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .swatch-ring:hover {
+      transform: scale(1.08);
+    }
+
+    .swatch-fill {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    /* Wishes / RSVP Form */
+    .wishes-box {
+      background: rgba(7, 25, 66, 0.6);
+      border: 1px solid rgba(230, 194, 122, 0.35);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: left;
+    }
+
+    .wishes-box input,
+    .wishes-box textarea,
+    .wishes-box select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(230, 194, 122, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-family: 'Battambang', sans-serif;
+      font-size: 14px;
+    }
+
+    .wishes-box option {
+      background: var(--deep-blue);
+      color: var(--white);
+    }
+
+    .wish-list {
+      margin-top: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .wish-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    /* Thank You & Music Credit Card */
+    .floral-divider {
+      margin: 26px auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .music-credit-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(230, 194, 122, 0.45);
+      padding: 26px 18px;
+      margin: 24px 8px 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .corner-diamond {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .corner-diamond.tl { top: -5px; left: -5px; }
+    .corner-diamond.tr { top: -5px; right: -5px; }
+    .corner-diamond.bl { bottom: -5px; left: -5px; }
+    .corner-diamond.br { bottom: -5px; right: -5px; }
+
+    /* Social Media Footer Links */
+    .social-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+    }
+
+    .social-title {
+      font-size: 13.5px;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(7, 25, 66, 0.85);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-3px);
+      background: var(--gold);
+      color: var(--deep-blue);
+    }
+
+    .social-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Floating Controls (Language & Music) */
+    .floating-controls {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 90;
+    }
+
+    .float-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(7, 25, 66, 0.9);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .spin {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Language Toggle Visibility */
+    body.lang-en .km { display: none !important; }
+    body.lang-km .en { display: none !important; }
+  </style>
+</head>
+<body class="lang-km">
+
+  <div class="app-container">
+    <div class="gold-frame"></div>
+
+    <!-- Cover Screen -->
+    <div id="cover-screen">
+      <p class="font-moul gold-text" style="font-size: 17px; margin-bottom: 18px;">
+        <span class="km">សិរីមង្គលអាពាហ៍ពិពាហ៍</span>
+        <span class="en font-serif-en" style="font-size: 20px; letter-spacing: 2px;">THE WEDDING INVITATION</span>
+      </p>
+
+      <div class="monogram-circle">
+        <span class="font-moul gold-text" style="font-size: 20px;">កក្កដា</span>
+        <span style="color: var(--gold); font-size: 13px; margin: 2px 0;">&</span>
+        <span class="font-moul gold-text" style="font-size: 20px;">ជាលីញ</span>
+      </div>
+
+      <p style="color: var(--gold-light); font-size: 15px; margin-bottom: 6px;">
+        <span class="km">សូមគោរពអញ្ជើញ</span>
+        <span class="en font-serif-en" style="font-size: 18px;">CORDIALLY INVITE YOU</span>
+      </p>
+
+      <p style="font-size: 14px; color: #cbd5e1; max-width: 300px;">
+        <span class="km">ថ្ងៃសៅរ៍ ទី២៣ ខែមករា ឆ្នាំ២០២៧<br>ភោជនីយដ្ឋាន សមភាពថ្មី (អគារ B) ក្រុងសៀមរាប</span>
+        <span class="en">Saturday, January 23, 2027<br>Sampheap Thmei Restaurant (Building B), Siem Reap</span>
+      </p>
+
+      <button class="open-btn" onclick="openInvitation()">
+        <!-- <span>💌</span> -->
+        <span class="km">បើកលិខិតអញ្ជើញ</span>
+        <span class="en">Open Invitation</span>
+      </button>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div class="content-wrapper">
+
+      <!-- Section 1: Formal Invitation & Parents -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 18px;">
+          <span class="km">សិរីមង្គលអាពាហ៍ពិពាហ៍</span>
+          <span class="en font-serif-en" style="font-size: 24px;">SAVE THE DATE</span>
+        </p>
+
+        <div class="divider">❖</div>
+
+        <!-- Khmer Parents -->
+        <div class="parents-grid km">
+          <div class="parent-box">
+            <div>លោក <strong>ឈឹង ឡេងវណ្ណា</strong></div>
+            <div>លោកស្រី <strong>ទូច សុគន្ធា</strong></div>
+          </div>
+          <div class="parent-box">
+            <div>លោក <strong>ស៊្រុន ជីវ</strong></div>
+            <div>លោកស្រី <strong>សន ណៃស៊ឹម</strong></div>
+          </div>
+        </div>
+
+        <!-- English Parents -->
+        <div class="parents-grid en">
+          <div class="parent-box">
+            <div>Mr. <strong>Chhoeung Lengvanna</strong></div>
+            <div>Mrs. <strong>Touch Sokunthea</strong></div>
+          </div>
+          <div class="parent-box">
+            <div>Mr. <strong>Srun Chiv</strong></div>
+            <div>Mrs. <strong>Sorn Naisim</strong></div>
+          </div>
+        </div>
+
+        <p class="font-moulpali gold-text" style="font-size: 15px; margin: 16px 0 10px;">
+          <span class="km">មានកិត្តិយសសូមគោរពអញ្ជើញ</span>
+          <span class="en font-serif-en" style="font-size: 16px;">REQUEST THE HONOR OF YOUR PRESENCE</span>
+        </p>
+
+        <p style="font-size: 13.5px; line-height: 1.8; color: #e2e8f0;">
+          <span class="km">
+            ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា និង ប្រិយមិត្ត អញ្ជើញចូលរួមជាអធិបតី និង ជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធពរជ័យសិរីសួស្តី ជ័យមង្គលក្នុង ពិធីរៀបអាពាហ៍ពិពាហ៍ កូនប្រុស-ស្រី របស់យើងខ្ញុំ
+          </span>
+          <span class="en">
+            Excellencies, Oknhas, Lok Chumteavs, Ladies, Gentlemen, and Friends on the auspicious occasion of the wedding ceremony of our beloved son and daughter.
+          </span>
+        </p>
+
+        <!-- Couple Names -->
+        <div class="couple-names">
+          <div class="km">
+            <span style="font-size: 13px; color: var(--gold-light);">កូនប្រុសនាម</span>
+            <h2 class="font-moul gold-text">ឈឹង កក្កដា</h2>
+            <div class="ampersand font-script">&amp;</div>
+            <span style="font-size: 13px; color: var(--gold-light);">កូនស្រីនាម</span>
+            <h2 class="font-moul gold-text">សេង ជាលីញ</h2>
+          </div>
+
+          <div class="en">
+            <h2 class="font-script gold-text" style="font-size: 42px;">Kakada Chhoeung</h2>
+            <div class="ampersand font-serif-en" style="font-size: 20px;">AND</div>
+            <h2 class="font-script gold-text" style="font-size: 42px;">Chealign Seng</h2>
+          </div>
+        </div>
+
+        <!-- Date & Venue Card -->
+        <div class="date-card">
+          <p class="km" style="font-size: 14px; line-height: 1.8;">
+            ប្រព្រឹត្តទៅនៅ <strong style="color: var(--gold-light);">ថ្ងៃសៅរ៍ ១រោច ខែបុស្ស ឆ្នាំមមី អដ្ឋស័ក ពុទ្ធសករាជ ២៥៧០</strong><br>
+            ត្រូវនឹង <strong style="color: var(--gold); font-size: 16px;">ថ្ងៃទី២៣ ខែមករា ឆ្នាំ២០២៧ វេលាម៉ោង ៥ ល្ងាច</strong><br>
+            ស្ថិតនៅ <strong>ភោជនីយដ្ឋាន សមភាពថ្មី (អគារ B)</strong> ក្រុងសៀមរាប<br>
+            ដោយមេត្រីភាព។ សូមអរគុណ!
+          </p>
+
+          <p class="en" style="font-size: 15px; line-height: 1.8;">
+            <strong style="color: var(--gold); font-size: 18px;">SATURDAY, JANUARY 23, 2027</strong><br>
+            AT 5:00 PM<br>
+            AT <strong>SAMPHEAP THMEI RESTAURANT (BUILDING B)</strong><br>
+            Siem Reap City. Thank you!
+          </p>
+        </div>
+      </div>
+
+      <!-- Section 2: Wedding Agenda -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 17px;">
+          <span class="km">កម្មវិធីមង្គលអាពាហ៍ពិពាហ៍</span>
+          <span class="en font-serif-en" style="font-size: 22px;">WEDDING SCHEDULE</span>
+        </p>
+
+        <!-- Day 1 -->
+        <div class="day-header">
+          <span class="km">កម្មវិធីថ្ងៃទី១៖ ថ្ងៃសុក្រ ទី២២ ខែមករា ឆ្នាំ២០២៧<br><small style="font-weight: 400;">ប្រារព្ធពិធីឡើងនៅ ផ្ទះមង្គល ១ ក្នុងភោជនីយដ្ឋាន សមភាពថ្មី</small></span>
+          <span class="en">DAY 1: Friday, January 22, 2027<br><small style="font-weight: 400;">At Wedding House 1, Sampheap Thmei Restaurant</small></span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០២:០០ រសៀល</span><span class="en">02:00 PM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីសែនក្រុងពាលី</span><span class="en">Offering Ceremony to Krong Pali</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៣:៣០ រសៀល</span><span class="en">03:30 PM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីកាត់សក់បង្កក់សិរី កូនប្រុស - កូនស្រី</span><span class="en">Traditional Hair Cutting Ceremony</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៥:៣០ រសៀល</span><span class="en">05:30 PM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត</span><span class="en">Monks Blessing Ceremony</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៦:០០ ល្ងាច</span><span class="en">06:00 PM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីកាត់ខាន់ស្លា</span><span class="en">Kat Khan Sla Ceremony</span></div>
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-header">
+          <span class="km">កម្មវិធីថ្ងៃទី២៖ ថ្ងៃសៅរ៍ ទី២៣ ខែមករា ឆ្នាំ២០២៧</span>
+          <span class="en">DAY 2: Saturday, January 23, 2027</span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៦:០០ ព្រឹក</span><span class="en">06:00 AM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីសំពះព្រះអាទិត្យ</span><span class="en">Sunrise Blessing Ceremony</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៧:០០ ព្រឹក</span><span class="en">07:00 AM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីហែជំនូន (កំណត់) ចូលរោងជ័យ</span><span class="en">Groom's Procession (Hae Chomnoon)</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៧:៣០ ព្រឹក</span><span class="en">07:30 AM</span></div>
+            <div class="timeline-desc"><span class="km">អញ្ជើញភ្ញៀវកិត្តិយសពិសាអាហារពេលព្រឹក</span><span class="en">Breakfast Served for Guests</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៩:០០ ព្រឹក</span><span class="en">09:00 AM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីបំពាក់ចិញ្ចៀន កូនប្រុស - កូនស្រី</span><span class="en">Ring Exchange Ceremony</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ១០:០០ ព្រឹក</span><span class="en">10:00 AM</span></div>
+            <div class="timeline-desc"><span class="km">ពិធីសំពះផ្ទឹមចងដៃ បង្វិលពពិល បាចផ្កាស្លា និងព្រះថោងតោងស្បៃនាងនាគ</span><span class="en">Knot Tying, Popil Candle & Traditional Blessing</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ១២:០០ ថ្ងៃត្រង់</span><span class="en">12:00 PM</span></div>
+            <div class="timeline-desc"><span class="km">អញ្ជើញភ្ញៀវកិត្តិយសពិសាអាហារថ្ងៃត្រង់</span><span class="en">Lunch Served for Guests</span></div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-time"><span class="km">ម៉ោង ០៥:០០ ល្ងាច</span><span class="en">05:00 PM</span></div>
+            <div class="timeline-desc"><span class="km">អញ្ជើញភ្ញៀវកិត្តិយសពិសាអាហារពេលល្ងាច ស្ថិតនៅ ភោជនីយដ្ឋាន សមភាពថ្មី (អគារ B) ក្រុងសៀមរាប</span><span class="en">Evening Wedding Reception at Sampheap Thmei Restaurant (Building B), Siem Reap</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Photo Gallery (វិចិត្រសាល) -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 20px;">
+          <span class="km">វិចិត្រសាល</span>
+          <span class="en font-serif-en" style="font-size: 24px;">GALLERY</span>
+        </p>
+
+        <div class="short-gold-line"></div>
+
+        <div class="gallery-wrapper">
+          <!-- Row 1: 1 Tall Left + 3 Equal Stacked Right -->
+          <div class="gallery-row-top">
+            <div class="gallery-cell" onclick="openLightbox(0)">
+              <img src="image/1.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 1" loading="lazy">
+            </div>
+            <div class="gallery-right-stack">
+              <div class="gallery-cell" onclick="openLightbox(1)">
+                <img src="image/3.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 2" loading="lazy">
+              </div>
+              <div class="gallery-cell" onclick="openLightbox(2)">
+                <img src="image/4.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 3" loading="lazy">
+              </div>
+              <div class="gallery-cell" onclick="openLightbox(3)">
+                <img src="image/8.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 4" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: 3 Equal Photos -->
+          <div class="gallery-row-mid">
+            <div class="gallery-cell" onclick="openLightbox(4)">
+              <img src="image/2.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 5" loading="lazy">
+            </div>
+            <div class="gallery-cell" onclick="openLightbox(5)">
+              <img src="image/5.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 6" loading="lazy">
+            </div>
+            <div class="gallery-cell" onclick="openLightbox(6)">
+              <img src="image/7.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 7" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Row 3: 2 Equal Landscape Photos -->
+          <div class="gallery-row-bot">
+            <div class="gallery-cell" onclick="openLightbox(7)">
+              <img src="image/9.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 8" loading="lazy">
+            </div>
+            <div class="gallery-cell" onclick="openLightbox(8)">
+              <img src="image/10.jpg" onerror="this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800'" alt="Wedding Photo 9" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Location & Embedded Map -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 20px; margin-bottom: 8px;">
+          <span class="km">ទីតាំង</span>
+          <span class="en font-serif-en" style="font-size: 24px;">LOCATION</span>
+        </p>
+
+        <p style="font-size: 15px; color: var(--gold-light); margin-bottom: 16px;">
+          <span class="km">ស្ថិតនៅ សមភាពថ្មី អគារ B (ខេត្តសៀមរាប)</span>
+          <span class="en">At Sampheap Thmei, Building B (Siem Reap)</span>
+        </p>
+
+        <!-- Embedded Interactive Google Map -->
+        <div class="map-frame-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=Sampheap%20Thmei%20Restaurant%20Siem%20Reap&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Sampheap Thmei Restaurant Map">
+          </iframe>
+        </div>
+
+        <!-- Rectangular View Location Button -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Sampheap+Thmei+Restaurant+Siem+Reap" target="_blank" class="btn-rect-outline">
+          <span class="km">មើលទីតាំង</span>
+          <span class="en">View Location</span>
+        </a>
+
+        <!-- Host Contact Numbers -->
+        <div style="margin-top: 24px;">
+          <p style="font-size: 13px; color: var(--gold);">
+            <span class="km">លេខទំនាក់ទំនងម្ចាស់កម្មវិធី៖</span>
+            <span class="en">Host Contact Numbers:</span>
+          </p>
+          <div class="phone-links">
+            <a href="tel:016502705" class="phone-pill">📞 016 502 705</a>
+            <a href="tel:010905019" class="phone-pill">📞 010 905 019</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Dress Code Color Palette -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 20px;">
+          <span class="km">ពណ៌សម្លៀកបំពាក់</span>
+          <span class="en font-serif-en" style="font-size: 24px;">DRESS CODE</span>
+        </p>
+
+        <div class="dress-code-colors">
+          <div class="swatch-ring" title="Cream / Ivory">
+            <div class="swatch-fill" style="background-color: #f8f1e5;"></div>
+          </div>
+          <div class="swatch-ring" title="Champagne Gold">
+            <div class="swatch-fill" style="background-color: #e6c27a;"></div>
+          </div>
+          <div class="swatch-ring" title="Royal Navy Blue">
+            <div class="swatch-fill" style="background-color: #163d8c;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Guestbook / Wishes -->
+      <!-- <div class="section">
+        <p class="font-moul gold-text" style="font-size: 17px; margin-bottom: 14px;">
+          <span class="km">ផ្ញើសារជូនពរ និងបញ្ជាក់ការចូលរួម</span>
+          <span class="en font-serif-en" style="font-size: 22px;">RSVP & WISHES</span>
+        </p>
+
+        <div class="wishes-box">
+          <label style="font-size: 13.5px; color: var(--gold-light);">
+            <span class="km">ឈ្មោះរបស់អ្នក៖</span>
+            <span class="en">Your Name:</span>
+          </label>
+          <input type="text" id="guest-name" placeholder="បញ្ចូលឈ្មោះ / Enter your name" />
+
+          <label style="font-size: 13.5px; color: var(--gold-light);">
+            <span class="km">ការចូលរួម៖</span>
+            <span class="en">Attendance:</span>
+          </label>
+          <select id="guest-attend">
+            <option value="ចូលរួម / Attending">នឹងអញ្ជើញចូលរួម (Attending)</option>
+            <option value="មិនបានចូលរួម / Unable to attend">សូមអភ័យទោស មិនអាចចូលរួមបាន (Unable to attend)</option>
+          </select>
+
+          <label style="font-size: 13.5px; color: var(--gold-light);">
+            <span class="km">ពាក្យជូនពរ៖</span>
+            <span class="en">Your Blessing / Message:</span>
+          </label>
+          <textarea id="guest-wish" rows="3" placeholder="សរសេរពាក្យជូនពរនៅទីនេះ..."></textarea>
+
+          <button class="open-btn" style="width: 100%; justify-content: center; margin-top: 4px;" onclick="addWish()">
+            <span class="km">ផ្ញើសារជូនពរ</span>
+            <span class="en">Send Wishes</span>
+          </button>
+
+          <div class="wish-list" id="wish-list">
+            <div class="wish-item">
+              <strong>ភ្ញៀវកិត្តិយស</strong> <small style="color: var(--gold);">(ចូលរួម)</small><br>
+              សូមជូនពរគូស្វាមីភរិយាថ្មី ស្រឡាញ់គ្នាដល់ចាស់កោងខ្នង និងមានសុភមង្គលជារៀងរហូត!
+            </div>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Section 7: Thank You, Apology, Music Credit & Social Links -->
+      <div class="section">
+        <p class="font-moul gold-text" style="font-size: 18px; line-height: 1.8;">
+          <span class="km">សេចក្តីថ្លែងអំណរគុណ និង<br>សូមអភ័យទោស</span>
+          <span class="en font-serif-en" style="font-size: 23px;">THANK YOU & APOLOGY</span>
+        </p>
+
+        <div class="short-gold-line"></div>
+
+        <p style="font-size: 14px; line-height: 1.95; color: #f1f5f9; padding: 0 6px;">
+          <span class="km">
+            យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះការអញ្ជើញចូលរួមជាភ្ញៀវកិត្តិយសក្នុងពិធីរៀបអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ និងសូមខន្តីអភ័យទោស ដោយពុំបានជួបអញ្ជើញដោយផ្ទាល់ និងការសរសេរឈ្មោះរបស់ភ្ញៀវកិត្តិយសមិនបានត្រឹមត្រូវ ឬ ពុំបានសរសេរឈ្មោះ។
+          </span>
+          <span class="en">
+            We would like to express our deepest gratitude for honoring us with your presence at our wedding ceremony, and we sincerely apologize for not being able to deliver this invitation in person or for any unintended errors in spelling your name.
+          </span>
+        </p>
+
+        <!-- Ornamental Gold Floral Divider -->
+        <div class="floral-divider">
+          <svg width="210" height="28" viewBox="0 0 210 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 18 Q55 24 92 14" stroke="#e6c27a" stroke-width="1.2" fill="none"/>
+            <path d="M205 18 Q155 24 118 14" stroke="#e6c27a" stroke-width="1.2" fill="none"/>
+            <ellipse cx="32" cy="17" rx="5" ry="2.2" transform="rotate(-20 32 17)" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="55" cy="19" rx="5" ry="2.2" transform="rotate(-15 55 19)" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="76" cy="17" rx="5" ry="2.2" transform="rotate(-10 76 17)" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="178" cy="17" rx="5" ry="2.2" transform="rotate(20 178 17)" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="155" cy="19" rx="5" ry="2.2" transform="rotate(15 155 19)" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="134" cy="17" rx="5" ry="2.2" transform="rotate(10 134 17)" stroke="#e6c27a" stroke-width="1"/>
+            <circle cx="105" cy="14" r="2.5" fill="#e6c27a"/>
+            <ellipse cx="105" cy="8" rx="2.5" ry="4" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="105" cy="20" rx="2.5" ry="4" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="99" cy="14" rx="4" ry="2.5" stroke="#e6c27a" stroke-width="1"/>
+            <ellipse cx="111" cy="14" rx="4" ry="2.5" stroke="#e6c27a" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Music Credit Box -->
+        <div class="music-credit-card">
+          <span class="corner-diamond tl"></span>
+          <span class="corner-diamond tr"></span>
+          <span class="corner-diamond bl"></span>
+          <span class="corner-diamond br"></span>
+
+          <p class="font-moulpali gold-text" style="font-size: 16px; margin-bottom: 12px;">
+            <span class="km">សូមថ្លែងអំណរគុណ</span>
+            <span class="en font-serif-en" style="font-size: 18px;">SPECIAL THANKS</span>
+          </p>
+
+          <div style="color: var(--gold-light); font-size: 20px; margin-bottom: 8px;">♫</div>
+
+          <p style="font-size: 13.5px; color: #e2e8f0; margin-bottom: 6px;">
+            <span class="km">បទចំរៀងម្ចាស់ដើម</span>
+            <span class="en">Original Soundtrack</span>
+          </p>
+
+          <p style="font-size: 15px; font-weight: 700; color: var(--gold-light);">
+            ទ្រព្យសម្បត្តិស្នេហ៍ - Phorn Sophary
+          </p>
+        </div>
+
+        <div class="divider" style="margin-top: 28px;">❖</div>
+
+        <!-- Social Media Links (Telegram, Facebook, Instagram) -->
+        <div class="social-footer">
+          <p class="social-title">
+            <span class="km">ទំនាក់ទំនងតាមបណ្តាញសង្គម</span>
+            <span class="en">Connect With Us</span>
+          </p>
+
+          <div class="social-links">
+            <!-- Telegram -->
+            <a href="https://t.me/+85516502705" target="_blank" class="social-btn" title="Telegram" aria-label="Telegram">
+              <svg viewBox="0 0 24 24">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://facebook.com" target="_blank" class="social-btn" title="Facebook" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com" target="_blank" class="social-btn" title="Instagram" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Lightbox Modal for Enlarged Gallery Photos -->
+    <div id="lightbox" onclick="closeLightbox(event)">
+      <button class="lb-close" onclick="closeLightbox(event, true)">✕</button>
+      <button class="lb-prev" onclick="changePhoto(-1, event)">‹</button>
+      <img id="lightbox-img" src="" alt="Enlarged Photo">
+      <button class="lb-next" onclick="changePhoto(1, event)">›</button>
+    </div>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-controls">
+      <button class="float-btn" onclick="toggleLanguage()" title="Change Language">
+        <span class="km">EN</span>
+        <span class="en">ខ្មែរ</span>
+      </button>
+      <button class="float-btn" id="music-btn" onclick="toggleMusic()" title="Play/Pause Music">
+        🎵
+      </button>
+    </div>
+
+    <!-- Background Audio (Replace src with your own MP3 link if needed) -->
+    <audio id="bg-music" loop>
+      <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_d1718ab41b.mp3?filename=romantic-piano-11005.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    function openInvitation() {
+      document.getElementById('cover-screen').classList.add('opened');
+      music.play().then(() => {
+        isPlaying = true;
+        musicBtn.classList.add('spin');
+      }).catch(() => {
+        isPlaying = false;
+      });
+      revealSections();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.classList.remove('spin');
+        musicBtn.textContent = '🔇';
+      } else {
+        music.play();
+        musicBtn.classList.add('spin');
+        musicBtn.textContent = '🎵';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function toggleLanguage() {
+      const body = document.body;
+      if (body.classList.contains('lang-km')) {
+        body.classList.remove('lang-km');
+        body.classList.add('lang-en');
+      } else {
+        body.classList.remove('lang-en');
+        body.classList.add('lang-km');
+      }
+    }
+
+    function revealSections() {
+      const sections = document.querySelectorAll('.section');
+      const triggerBottom = window.innerHeight * 0.88;
+      sections.forEach(sec => {
+        const boxTop = sec.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          sec.classList.add('visible');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealSections);
+
+    // Gallery Lightbox Logic
+    let currentPhotoIndex = 0;
+
+    function openLightbox(index) {
+      const imgs = document.querySelectorAll('.gallery-cell img');
+      currentPhotoIndex = index;
+      document.getElementById('lightbox-img').src = imgs[currentPhotoIndex].src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox(event, force = false) {
+      if (force || event.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+
+    function changePhoto(step, event) {
+      event.stopPropagation();
+      const imgs = document.querySelectorAll('.gallery-cell img');
+      currentPhotoIndex = (currentPhotoIndex + step + imgs.length) % imgs.length;
+      document.getElementById('lightbox-img').src = imgs[currentPhotoIndex].src;
+    }
+
+    // Add Wishes locally
+    function addWish() {
+      const name = document.getElementById('guest-name').value.trim();
+      const attend = document.getElementById('guest-attend').value;
+      const wish = document.getElementById('guest-wish').value.trim();
+
+      if (!name || !wish) {
+        alert('សូមបញ្ចូលឈ្មោះ និងពាក្យជូនពររបស់អ្នក!');
+        return;
+      }
+
+      const list = document.getElementById('wish-list');
+      const item = document.createElement('div');
+      item.className = 'wish-item';
+      item.innerHTML = `<strong>${escapeHTML(name)}</strong> <small style="color: var(--gold);">(${escapeHTML(attend)})</small><br>${escapeHTML(wish)}`;
+      list.prepend(item);
+
+      document.getElementById('guest-name').value = '';
+      document.getElementById('guest-wish').value = '';
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
